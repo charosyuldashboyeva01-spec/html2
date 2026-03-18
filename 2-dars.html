@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+    <style>
+        tr,
+        td {
+            border: 1px solid black;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+    </style>
+    <link rel="stylesheet" href="../bootstrap-4.6/css/bootstrap.css">
+</head>
+
+<body>
+    ism:<input id="ism" type="text">
+    familya: <input id="fam" type="text">
+    tel: <input id="tel" type="number">
+    <button onclick="yoz(0)" class="btn btn-success">create</button><br><br>
+    <button onclick="tozalash()" class="btn btn-warning">Barchasini tozalash</button>
+
+    <table id="tab" style="width: 600px;" class=" table table-hover table-striped table-bordered">
+
+    </table>
+    <script>
+        if (localStorage.getItem('count') == null || localStorage.getItem('count') == "") {
+            localStorage.setItem('count', 1)
+        }
+
+
+        let forCount = Number.parseInt(localStorage.getItem('count')) + 1
+
+        let tab = document.getElementById('tab')
+        let tbody = document.createElement('tbody')
+
+        let thead = document.createElement('thead')
+        let th1 = document.createElement('th')
+        let th2 = document.createElement('th')
+        let th3 = document.createElement('th')
+        let th4 = document.createElement('th')
+
+        let th1matn = document.createTextNode('Ism')
+        let th2matn = document.createTextNode('Familya')
+        let th3matn = document.createTextNode('Tel')
+        let th4matn = document.createTextNode('Harakat')
+
+        th1.appendChild(th1matn)
+        th2.appendChild(th2matn)
+        th3.appendChild(th3matn)
+        th4.appendChild(th4matn)
+
+        thead.appendChild(th1)
+        thead.appendChild(th2)
+        thead.appendChild(th3)
+        thead.appendChild(th4)
+
+        tab.appendChild(thead)
+
+        function tozalash() {
+            localStorage.clear()
+            localStorage.setItem('count', 1)
+            let getTBody = tab.childNodes[2]
+            getTBody.innerHTML = ""
+        }
+
+        function yoz(n) {
+            let ism = document.getElementById('ism')
+            let fam = document.getElementById('fam')
+            let tel = document.getElementById('tel')
+
+            if (n > 0) {
+                let lsIsm = localStorage.getItem("ism" + n)
+                let lsFam = localStorage.getItem("fam" + n)
+                let lsTel = localStorage.getItem("tel" + n)
+                ism.value = lsIsm
+                fam.value = lsFam
+                tel.value = lsTel
+            }
+
+            let tr = document.createElement('tr')
+            let td1 = document.createElement('td')
+            let td2 = document.createElement('td')
+            let td3 = document.createElement('td')
+            let td4 = document.createElement('td')
+            td4.style.textAlign = 'center'
+
+            firstName = document.createTextNode(ism.value)
+            surName = document.createTextNode(fam.value)
+            phone = document.createTextNode(tel.value)
+
+            let button = document.createElement('button')
+            button.setAttribute('class', 'btn btn-danger')
+            button.setAttribute('id' , localStorage.getItem('count'))
+            button.addEventListener("click", e => {
+                localStorage.removeItem('ism'  + button.getAttribute('id'))
+                localStorage.removeItem('fam'  + button.getAttribute('id'))
+                localStorage.removeItem('tel'  + button.getAttribute('id'))
+    
+
+                tr.remove()
+            })
+            let uchirish = document.createTextNode('O\'chirish')
+            button.appendChild(uchirish)
+
+            let buttonKorish = document.createElement('a')
+            buttonKorish.setAttribute(
+                'href', 'korish.html?ism=' + ism.value + '&fam=' + fam.value
+            )
+            buttonKorish.setAttribute('class', 'btn btn-success')
+            let matnKorish = document.createTextNode('Ko\'rish')
+            buttonKorish.appendChild(matnKorish)
+
+            let buttonUzgartir = document.createElement('a')
+            buttonUzgartir.setAttribute('class', 'btn btn-primary')
+            let uzgMatn = document.createTextNode('Tahrirlash')
+            buttonUzgartir.appendChild(uzgMatn)
+            buttonUzgartir.setAttribute(
+                'href', 'tahrir.html?ism=' + ism.value + '&fam=' + fam.value + '&tel=' + tel.value+ '&n='+n
+            )
+            localStorage.setItem("ism" + localStorage.getItem('count'), ism.value)
+            localStorage.setItem("fam" + localStorage.getItem('count'), fam.value)
+            localStorage.setItem("tel" + localStorage.getItem('count'), tel.value)
+
+            if (n == 0) {
+                let lsCount = localStorage.getItem('count')
+                localStorage.setItem('count', Number.parseInt(lsCount) + 1)
+                forCount = Number.parseInt(lsCount) + 1
+                console.log(forCount)
+            }
+
+
+            ism.value = ""
+            fam.value = ""
+            tel.value = ""
+
+            td1.appendChild(firstName)
+            td2.appendChild(surName)
+            td3.appendChild(phone)
+            td4.appendChild(buttonKorish)
+            td4.appendChild(button)
+            td4.appendChild(buttonUzgartir)
+
+            tr.appendChild(td1)
+            tr.appendChild(td2)
+            tr.appendChild(td3)
+            tr.appendChild(td4)
+
+            tbody.appendChild(tr)
+            tab.appendChild(tbody)
+        }
+        for (i = 1; i <= forCount - 2; ++i) {
+            if (localStorage.getItem("ism" + i) != null    && localStorage.getItem("ism" + i) != "") {
+                yoz(i); 
+            }
+        }
+
+        let a = 5
+
+        function kvadrat(a) {
+            console.log(a * a)
+        }
+
+        kvadrat(7)
+    </script>
+</body>
+
+</html>
